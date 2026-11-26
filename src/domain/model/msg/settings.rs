@@ -51,6 +51,8 @@ pub enum SettingsMsg {
     SetBreadcrumbCount(usize),
     /// Updates the character limit for breadcrumb labels.
     SetBreadcrumbMaxChars(i32),
+    /// Shows the full path as a text box instead of breadcrumb buttons.
+    SetBreadcrumbFullPath(bool),
     /// Toggles multi-line label wrapping in the grid.
     SetExpandLabels(bool),
     /// Toggles generation of `~/.config/fish/conf.d/flux-theme.fish`.

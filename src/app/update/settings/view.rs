@@ -62,6 +62,17 @@ impl FluxApp {
         self.update_breadcrumbs();
     }
 
+    /// Persists the full-path text box setting and switches the header to match.
+    pub fn handle_set_breadcrumb_full_path(&mut self, val: bool) {
+        crate::hit!("handle_set_breadcrumb_full_path");
+        self.config.ui.breadcrumb_full_path = val;
+        utils::save_config(&self.config);
+        if !val && self.header_view == crate::ui::constants::VIEW_ENTRY {
+            self.header_view = crate::domain::model::constants::VIEW_PATH.to_string();
+        }
+        self.update_breadcrumbs();
+    }
+
     pub fn handle_set_expand_labels(&mut self, val: bool, sender: &AsyncComponentSender<Self>) {
         self.config.ui.expand_labels = val;
         utils::save_config(&self.config);

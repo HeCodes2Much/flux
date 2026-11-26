@@ -26,6 +26,7 @@ const FIELD_NOTES: &[(&str, &str)] = &[
     ("ui.bg_alpha_window", "Tint opacity (0.0 to 1.0) over the main window background image."),
     ("ui.breadcrumb_count", "Maximum number of path segments shown as breadcrumbs in the header bar; only the last ones are kept. 0 shows as many as fit the bar, dropping the oldest parents first."),
     ("ui.breadcrumb_max_chars", "Characters shown in a breadcrumb label before truncation. 0 never truncates."),
+    ("ui.breadcrumb_full_path", "Show the current folder's full path as an editable text box instead of breadcrumb buttons."),
     ("ui.content_search_max_file_mb", "Skip files larger than this many MiB during content search. `0` means no cap."),
     ("ui.current_folders_first", "Per-folder override of `folders_first`, keyed by absolute path."),
     ("ui.default_icon_size", "Default pixel size of file and folder icons."),

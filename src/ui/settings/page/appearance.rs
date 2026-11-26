@@ -196,6 +196,16 @@ fn layout_group(config: &Config) -> adw::PreferencesGroup {
                 }
             },
             add = &adw::SwitchRow {
+                set_title: &crate::i18n::markup_tr("Show Path as Text"),
+                set_subtitle: &crate::i18n::markup_tr("Show the full folder path in a text box instead of breadcrumb buttons"),
+                set_active: config.ui.breadcrumb_full_path,
+                connect_active_notify => move |switch| {
+                    if let Some(s) = crate::infra::SENDER.get() {
+                        let _ = s.send(AppMsg::Settings(SettingsMsg::SetBreadcrumbFullPath(switch.is_active())));
+                    }
+                }
+            },
+            add = &adw::SwitchRow {
                 set_title: &crate::i18n::markup_tr("Expand Filenames"),
                 set_subtitle: &crate::i18n::markup_tr("Wrap filenames across multiple lines"),
                 set_active: config.ui.expand_labels,

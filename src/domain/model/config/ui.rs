@@ -145,6 +145,9 @@ pub struct UIConfig {
     /// Maximum number of characters shown in a breadcrumb label before truncation.
     #[serde(default = "default_breadcrumb_max_chars")]
     pub breadcrumb_max_chars: i32,
+    /// Show the current folder's full path as an editable text box instead of breadcrumb buttons.
+    #[serde(default)]
+    pub breadcrumb_full_path: bool,
     /// Maximum number of results returned by content search.
     /// Higher values may impact performance on large directories.
     #[serde(default)]
@@ -339,6 +342,7 @@ impl Default for UIConfig {
             max_history: default_max_history(),
             breadcrumb_count: default_breadcrumb_count(),
             breadcrumb_max_chars: default_breadcrumb_max_chars(),
+            breadcrumb_full_path: false,
             ffmpeg_threads: default_ffmpeg_threads(),
             ffmpeg_seek_seconds: default_ffmpeg_seek_seconds(),
             ffmpeg_auto_rotate: false,

@@ -62,6 +62,12 @@ impl FluxApp {
     /// Updates the collection of path segments for breadcrumb navigation display.
     pub fn update_breadcrumbs(&mut self) {
         crate::hit!("update_breadcrumbs");
+        // Full-path mode shows the text box whenever the breadcrumb view is current.
+        if self.config.ui.breadcrumb_full_path
+            && self.header_view == crate::domain::model::constants::VIEW_PATH
+        {
+            self.header_view = crate::ui::constants::VIEW_ENTRY.to_string();
+        }
         // Publish the directory for `flux_cwd` / `$FCWD` / `flux_goto`.
         crate::infra::terminal::write_cwd_cache(&self.current_path);
 

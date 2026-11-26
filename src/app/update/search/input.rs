@@ -25,6 +25,14 @@ impl FluxApp {
     /// Handles header view stack switches (e.g. search <-> entry <-> path).
     pub fn handle_switch_header(&mut self, view_name: String) {
         crate::hit!("handle_switch_header");
+        // With the full-path text box on, the path view is never shown, so any
+        // request for it (Escape, Enter, the menu) keeps the text box.
+        let view_name = if view_name == constants::VIEW_PATH && self.config.ui.breadcrumb_full_path
+        {
+            crate::ui::constants::VIEW_ENTRY.to_string()
+        } else {
+            view_name
+        };
         if self.header_view == constants::VIEW_SEARCH
             && view_name != constants::VIEW_SEARCH
             && self.search.content_searching

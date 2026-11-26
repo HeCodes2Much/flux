@@ -289,6 +289,7 @@ path = "actions://"
                     max_history: 100,
                     breadcrumb_count: 3,
                     breadcrumb_max_chars: 20,
+                    breadcrumb_full_path: false,
                     ffmpeg_threads: 1,
                     ffmpeg_seek_seconds: 5.0,
                     ffmpeg_auto_rotate: false,

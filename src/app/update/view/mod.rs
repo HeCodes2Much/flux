@@ -66,6 +66,9 @@ pub(super) fn handle(
         AppMsg::Settings(SettingsMsg::SetBreadcrumbMaxChars(val)) => {
             app.handle_set_breadcrumb_max_chars(val)
         }
+        AppMsg::Settings(SettingsMsg::SetBreadcrumbFullPath(val)) => {
+            app.handle_set_breadcrumb_full_path(val)
+        }
         AppMsg::Settings(SettingsMsg::SetExpandLabels(val)) => {
             app.handle_set_expand_labels(val, sender)
         }
