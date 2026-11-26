@@ -1853,3 +1853,30 @@ dropdown image {
   background-color: alpha(var(--color-accent-text), 0.38);
   color: var(--color-accent-fg);
 }
+
+/* Full-path text box in the header (breadcrumb_full_path): sized like the
+   breadcrumb buttons, plain border, no focus ring or inner outline. Selectors
+   are qualified with `entry` so they beat the Adwaita entry rules. */
+entry.flux-path-entry,
+entry.flux-path-entry:focus,
+entry.flux-path-entry:focus-within {
+  border-color: @borders;
+  border-radius: 6px;
+  outline: none;
+  box-shadow: none;
+  min-height: 0;
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+  margin: 1px 0;
+  font-size: 0.9em;
+}
+
+entry.flux-path-entry text {
+  border: none;
+  box-shadow: none;
+  outline: none;
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 0;
+  margin: 0;
+}

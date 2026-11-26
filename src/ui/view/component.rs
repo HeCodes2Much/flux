@@ -318,6 +318,8 @@ impl SimpleAsyncComponent for FluxApp {
                                 set_hexpand: false,
                                 set_halign: gtk::Align::Center,
                                 set_width_request: constants::LOCATION_ENTRY_WIDTH_REQUEST,
+                                #[watch]
+                                set_css_classes: &(if model.config.ui.breadcrumb_full_path { vec!["flux-path-entry"] } else { Vec::new() }),
                                 set_max_width_chars: constants::BREADCRUMB_MAX_WIDTH_CHARS as i32,
 
                                 connect_map => |entry| {
